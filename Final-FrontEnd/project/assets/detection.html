@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Brain Tumour Detection</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- GLOBAL ---------- */
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Inter", "Segoe UI", sans-serif; }
+body { min-height:100vh; background:#ffad15; color:#000000; line-height:1.6; padding:20px; }
+.container { max-width:1200px; margin:0 auto; padding:0 20px 60px; }
+
+/* ---------- HEADER ---------- */
+header { width:100%; padding:20px 0; display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+.logo { font-size:1.8rem; font-weight:800; color:s#ffffff; background:#1f51f5; width:60px; height:60px; display:flex; align-items:center; justify-content:center; border-radius:12px; box-shadow:0 0 25px rgba(255,77,77,0.6); }
+/* .logo { font-size:1.8rem; font-weight:800; color:s#ffffff; background:#1f51f5; width:60px; height:60px; display:flex; align-items:center; justify-content:center; border-radius:12px; box-shadow:0 0 25px rgba(255,77,77,0.6); } */
+header h1 { font-size:2rem; color:#000000; margin-bottom:5px; }
+.lead { opacity:0.85; font-size:1rem; }
+
+/* ---------- GRID ---------- */
+.grid { display:grid; grid-template-columns:1.5fr 1fr; gap:30px; }
+@media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+
+/* ---------- CARDS ---------- */
+.card { background:rgba(68, 68, 68, 0.096); backdrop-filter:blur(18px); border-radius:20px; padding:35px; box-shadow:0 20px 40px rgba(0,0,0,0.8); border:1px solid rgba(255,255,255,0.1); }
+.sample { margin-bottom:30px; display:flex; gap:20px; background:rgba(83, 83, 83, 0.171); padding:20px; border-radius:15px; }
+#sampleImage { width:120px; height:120px; object-fit:cover; border-radius:10px; border:2px solid #ff4d4d; }
+h3,h4 { color:#000000; margin-bottom:12px; }
+.muted { opacity:0.65; font-size:0.9rem; }
+
+/* ---------- UPLOAD PANEL ---------- */
+.uploadBox { display:flex; flex-direction:column; align-items:center; text-align:center; position:sticky; top:30px; }
+.preview { width:100%; aspect-ratio:1/1; background:rgba(141, 114, 114, 0.35); margin:20px 0; border-radius:15px; display:flex; align-items:center; justify-content:center; border:2px dashed rgba(255,77,77,0.4); overflow:hidden; }
+.preview img { width:100%; height:100%; object-fit:contain; }
+.file-row { display:flex; gap:15px; width:100%; margin-bottom:20px; }
+
+/* ---------- BUTTONS ---------- */
+.btn { padding:12px 24px; border-radius:30px; font-weight:600; transition:all 0.3s ease; cursor:pointer; flex:1; text-align:center; border:none; }
+.btn-primary { background:#b30000; color:#fff; }
+.btn-primary:hover:not(:disabled) { background:#ff1a1a; transform:translateY(-3px); }
+.btn-ghost { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.2); }
+.btn-ghost:hover { background:rgba(255,255,255,0.2); }
+.link { color:#000000; text-decoration:none; font-size:0.9rem; }
+.link:hover { text-decoration:underline; }
+
+/* ---------- FEEDBACK CARD ---------- */
+#feedbackCard { display:none; background:rgba(245, 73, 73, 0.45); padding:20px; border-radius:15px; margin-top:15px; width:100%; }
+#feedbackCard textarea { width:100%; padding:10px; margin-top:10px; border-radius:10px; border:none; }
+
+/* ---------- FOOTER ---------- */
+footer { text-align:center; margin-top:40px; padding:20px; opacity:0.5; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<header>
+  <div class="logo">BT</div>
+  <div>
+    <h1>Brain Tumour Detection</h1>
+    <p class="lead">Upload an MRI scan to detect possible tumour regions.</p>
+  </div>
+</header>
+
+<div class="grid">
+  <main class="card">
+    <div class="sample">
+      <img id="sampleImage" src="images/2.jpg" alt="Sample MRI">
+      <div class="caption">
+        <h3>About Brain Tumours</h3>
+        <p>Brain tumours are abnormal growths in the brain that can affect neurological function. MRI helps to detect abnormal tissues accurately.</p>
+      </div>
+    </div>
+
+    <section>
+      <h4>Overview of Brain Tumour Detection</h4>
+      <p>Brain tumours represent abnormal cellular growth within the brain, potentially impacting neurological function and patient outcomes. Accurate and timely detection is critical for effective treatment planning.</p>
+    </section>
+    <br>
+    <section>
+      <h4>Purpose of This Tool</h4>
+      <p>This platform leverages advanced machine learning algorithms to assist radiologists and clinicians by providing rapid, automated analysis of MRI brain scans, improving diagnostic efficiency and consistency.</p>
+    </section> 
+    <br>
+    <section>
+      <h4>How to Use This Website</h4>
+      <p>
+        <ul> 
+          <li>Upload a high-quality MRI scan in JPG format.<br></li>
+          <li>Click <b>Analyze</b> to initiate the detection process.<br></li>
+          <li>Review results and consult with a healthcare professional for further interpretation.</li>
+        </ul>
+      </p>
+    </section> 
+    <br>
+    <section>
+      <h4>   </h4>
+      <p> </p>
+    </section> 
+    
+  </main>
+
+  <aside>
+    <div class="card uploadBox">
+      <h3>Upload Image</h3>
+      <p class="muted">Allowed formats: JPG, PNG</p>
+
+      <div class="preview" id="preview">
+        <span class="muted">No image selected</span>
+      </div>
+
+      <div class="file-row">
+        <label class="btn btn-ghost" for="fileInput">Choose Image</label>
+        <input id="fileInput" type="file" accept="image/*" style="display:none" />
+        <button id="analyzeBtn" class="btn btn-primary" disabled>Analyze</button>
+      </div>
+
+      <div id="feedbackCard">
+        <h4>Mandatory Feedback</h4>
+        <label><input type="radio" name="feedback" value="Correct"> Correct</label><br>
+        <label><input type="radio" name="feedback" value="Incorrect"> Incorrect</label><br>
+        <label><input type="radio" name="feedback" value="Unsure"> Unsure</label>
+        <textarea id="comment" placeholder="Optional comments"></textarea>
+        <button class="btn btn-primary" id="submitFeedback">Submit Feedback</button>
+      </div>
+
+      <a class="link" href="#" id="hospitalLink">Find nearest hospitals</a>
+    </div>
+  </aside>
+</div>
+
+
+</div>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const preview = document.getElementById('preview');
+const analyzeBtn = document.getElementById('analyzeBtn');
+const feedbackCard = document.getElementById('feedbackCard');
+const submitFeedback = document.getElementById('submitFeedback');
+const comment = document.getElementById('comment');
+const hospitalLink = document.getElementById('hospitalLink');
+
+let lastResult = "";
+let feedbackRequired = false;
+
+// Image selection
+fileInput.addEventListener('change', () => {
+  if(feedbackRequired){
+    alert("Please submit feedback before uploading a new image.");
+    fileInput.value = "";
+    return;
+  }
+  const file = fileInput.files[0];
+  if(!file) return;
+  preview.innerHTML = `<img src="${URL.createObjectURL(file)}">`;
+  analyzeBtn.disabled = false;
+});
+
+// Analyze button
+analyzeBtn.addEventListener('click', () => {
+  lastResult = "No Tumour Detected"; // Placeholder for real model
+  alert("Analysis Complete: " + lastResult);
+  analyzeBtn.disabled = true;
+  fileInput.disabled = true;
+  feedbackCard.style.display = "block";
+  feedbackRequired = true;
+});
+
+// Submit feedback
+submitFeedback.addEventListener('click', () => {
+  const fb = document.querySelector("input[name='feedback']:checked");
+  if(!fb){
+    alert("Feedback is mandatory before uploading a new image.");
+    return;
+  }
+  let feedbackData = JSON.parse(localStorage.getItem("feedbacks") || "[]");
+  feedbackData.push({
+    timestamp: new Date().toLocaleString(),
+    result: lastResult,
+    feedback: fb.value,
+    comment: comment.value
+  });
+  localStorage.setItem("feedbacks", JSON.stringify(feedbackData));
+
+  alert("Feedback saved locally. You can upload a new image now.");
+  // Reset UI
+  feedbackCard.style.display = "none";
+  preview.innerHTML = `<span class="muted">No image selected</span>`;
+  fileInput.value = "";
+  fileInput.disabled = false;
+  analyzeBtn.disabled = true;
+  comment.value = "";
+  document.querySelectorAll("input[name='feedback']").forEach(r=>r.checked=false);
+  feedbackRequired = false;
+});
+
+// Hospital link
+hospitalLink.addEventListener('click', (e)=>{
+  e.preventDefault();
+  window.open('https://www.google.com/maps/search/hospitals+near+me', '_blank');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us | Brain Tumor Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ---------- GLOBAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            background: #1a0000;
+            color: #ffffff;
+        }
+
+        /* ---------- BLOOD FLUID BACKGROUND ---------- */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 20% 30%, #8b0000 0%, transparent 60%),
+                radial-gradient(circle at 80% 70%, #b30000 0%, transparent 65%),
+                radial-gradient(circle at 50% 50%, #660000 0%, transparent 70%),
+                linear-gradient(120deg, #2b0000, #4d0000, #1a0000);
+            background-size: 200% 200%;
+            animation: bloodFlow 18s ease-in-out infinite;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                repeating-radial-gradient(
+                    circle at 30% 40%,
+                    rgba(255, 0, 0, 0.15) 0px,
+                    rgba(255, 0, 0, 0.05) 40px,
+                    transparent 80px
+                );
+            mix-blend-mode: overlay;
+            animation: bloodPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes bloodFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes bloodPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.85; }
+        }
+
+        /* ---------- NAVBAR ---------- */
+        header {
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #ff4d4d;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 1rem;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background: #ff4d4d;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* ---------- MAIN SECTION ---------- */
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 60px auto;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(18px);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ffcccc;
+        }
+
+        h1 span {
+            color: #ff4d4d;
+        }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #ff4d4d;
+            margin-top: 12px;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #ff4d4d;
+            color: #ff4d4d;
+        }
+
+        .btn-outline:hover {
+            background: #ff4d4d;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        /* ---------- ANIMATIONS ---------- */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 30px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .container {
+                padding: 40px 25px;
+                margin: 30px auto;
+            }
+
+            h1 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🧠 BrainScan AI</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>About <span>Us</span></h1>
+
+    <div class="about-text">
+        <p>
+            <strong style="color: gold;">KARTHIKEYA REDDY</strong><br>
+            Student specialized in Artificial Intelligence and Machine learning (AI&ML) at <br>Proudhadevaraya Institute Of Technology (PDIT), Hospet - 583201.<br>
+            Click on the below button to view our linkedin Profile
+            <div class="buttons">
+                    <a href="https://www.linkedin.com/in/karthikeyareddy9535751812"
+                        target="_blank"> 
+                            <button style="
+                                padding:10px 25px;
+                                background-color:gold;
+                                border:none;
+                                border-radius:6px;
+                                font-weight:bold;
+                                cursor:pointer;">VIEW
+                        </button>
+                    </a>
+            </div>
+            <br>
+         </p>
+        <p>
+            <strong style="color: gold;">MOHAMMAD ROSHAN ZAMEER</strong><br>
+            Student specializing in Artificial Intelligence and Machine learning (AI&ML) at <br>Proudhadevaraya Institute Of Technology (PDIT), Hospet - 583201.<br>
+            Click on the below button to view our linkedin Profile
+            <div class="buttons">
+                    <a href="https://www.linkedin.com/in/mohammed-roshan-59b00b301?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                        target="_blank"> 
+                            <button style="
+                                padding:10px 25px;
+                                background-color:gold;
+                                border:none;
+                                border-radius:6px;
+                                font-weight:bold;
+                                cursor:pointer;">VIEW
+                        </button>
+                    </a>
+            </div> 
+        </p>
+        <br>
+
+        <p>
+            <strong style="color: gold;">NIHAL.V</strong><br>
+            Student specializing in Artificial Intelligence and Machine learning (AI&ML) at <br>Proudhadevaraya Institute Of Technology (PDIT), Hospet - 583201.<br>
+            Click on the below button to view our linkedin Profile
+            <div class="buttons">
+                    <a href="https://www.linkedin.com/in/nihal-v-758011301?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                        target="_blank"> 
+                            <button style="
+                                padding:10px 25px;
+                                background-color:gold;
+                                border:none;
+                                border-radius:6px;
+                                font-weight:bold;
+                                cursor:pointer;">VIEW
+                        </button>
+                    </a>
+            </div>   
+        </p><br>
+
+        <p>
+            <strong style="color: gold;">SYED YASIR</strong><br>
+            Student specializing in Artificial Intelligence and Machine learning (AI&ML) at <br>Proudhadevaraya Institute Of Technology (PDIT), Hospet - 583201.<br>
+            Click on the below button to view our linkedin Profile
+            <div class="buttons">
+                    <a href="https://www.linkedin.com/in/syed-yasir-50853127b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                        target="_blank"> 
+                            <button style="
+                                padding:10px 25px;
+                                background-color:gold;
+                                border:none;
+                                border-radius:6px;
+                                font-weight:bold;
+                                cursor:pointer;">VIEW
+                        </button>
+                    </a>
+            </div>   
+        </p>
+    </div>
+
+    <a href="index.html" class="btn-outline">Back to Home</a>
+</div>
+
+</body>
+</html>
